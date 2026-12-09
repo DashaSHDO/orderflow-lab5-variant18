@@ -16,11 +16,12 @@ public class SuiteA_StructuralTests
         ?? throw new MissingMethodException(nameof(Quoting), name);
 
     [Fact]
-    public void The_private_code_matcher_ignores_case_and_surrounding_spaces()
+    public void A_trimmed_case_insensitive_code_applies_the_public_promo_rule()
     {
-        bool matches = (bool)Private("CodeMatches").Invoke(null, [" welcome ", Rules])!;
+        var lines = new List<OrderLine> { new() { ProductName = "Notebook", UnitPrice = 250m, Quantity = 1 } };
+        var quote = Quoting.Calculate(lines, CustomerTier.Regular, " welcome ", true, Rules);
 
-        matches.Should().BeTrue();
+        quote.Discount.Should().Be(12.50m, "a trimmed, case-insensitive first-order code earns five percent");
     }
 
     [Fact]
