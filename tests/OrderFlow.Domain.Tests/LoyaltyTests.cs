@@ -49,4 +49,11 @@ public class LoyaltyTests
         var act = () => Loyalty.PointsFor(QuoteFor(25m), CustomerTier.Regular, false, new LoyaltyRules { PointsStep = step });
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Fact]
+    public void Loyalty_cap_and_multiplier_must_be_valid()
+    {
+        var invalidCap = () => Loyalty.PointsFor(QuoteFor(25m), CustomerTier.Regular, false, new LoyaltyRules { MaxPoints = -1 });
+        invalidCap.Should().Throw<ArgumentOutOfRangeException>();
+    }
 }
