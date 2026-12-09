@@ -1,0 +1,17 @@
+using FluentAssertions;
+using OrderFlow.Domain;
+
+namespace OrderFlow.Domain.Tests;
+
+public class LoyaltyTests
+{
+    private static Quote QuoteFor(decimal net) => new(0m, 0m, net, 0, 0m, 0m, net);
+
+    [Fact]
+    public void Regular_customer_earns_one_point_per_full_default_step()
+    {
+        var quote = QuoteFor(19.99m);
+        int points = Loyalty.PointsFor(quote, CustomerTier.Regular, false, new LoyaltyRules());
+        points.Should().Be(1);
+    }
+}
