@@ -14,6 +14,7 @@ public static class Loyalty
         ArgumentNullException.ThrowIfNull(rules);
         if (quote.Net < 0m) throw new ArgumentOutOfRangeException(nameof(quote), "Quote net cannot be negative.");
         if (rules.PointsStep <= 0m) throw new ArgumentOutOfRangeException(nameof(rules), "PointsStep must be positive.");
+        if (rules.VipMultiplier < 1 || rules.MaxPoints < 0) throw new ArgumentOutOfRangeException(nameof(rules));
         if (promoApplied) return 0;
         var points = decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep))
             * (tier == CustomerTier.VIP ? rules.VipMultiplier : 1);
