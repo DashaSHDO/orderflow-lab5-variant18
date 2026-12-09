@@ -20,4 +20,10 @@ public class LoyaltyTests
     {
         Loyalty.PointsFor(QuoteFor(100m), CustomerTier.Regular, true, new LoyaltyRules()).Should().Be(0);
     }
+
+    [Fact]
+    public void Vip_multiplier_applies_to_regular_points()
+    {
+        Loyalty.PointsFor(QuoteFor(100m), CustomerTier.VIP, false, new LoyaltyRules()).Should().Be(20);
+    }
 }
