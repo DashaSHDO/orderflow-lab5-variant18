@@ -11,7 +11,9 @@ public static class Loyalty
 {
     public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules)
     {
+        ArgumentNullException.ThrowIfNull(rules);
         if (quote.Net < 0m) throw new ArgumentOutOfRangeException(nameof(quote), "Quote net cannot be negative.");
+        if (rules.PointsStep <= 0m) throw new ArgumentOutOfRangeException(nameof(rules), "PointsStep must be positive.");
         if (promoApplied) return 0;
         var points = decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep))
             * (tier == CustomerTier.VIP ? rules.VipMultiplier : 1);
