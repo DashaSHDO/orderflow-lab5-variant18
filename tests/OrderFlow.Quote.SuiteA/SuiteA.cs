@@ -34,7 +34,7 @@ public class SuiteA_StructuralTests
     [Fact]
     public void The_private_rounding_helper_rounds_half_a_cent_away_from_zero()
     {
-        decimal rounded = (decimal)Private("Round").Invoke(null, [100.005m])!;
+        decimal rounded = Quoting.Round(100.005m);
 
         rounded.Should().Be(100.01m);
     }
