@@ -9,8 +9,9 @@ public sealed class LoyaltyRules
 
 public static class Loyalty
 {
-    public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules) =>
+    public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules)
     {
+        if (quote.Net < 0m) throw new ArgumentOutOfRangeException(nameof(quote), "Quote net cannot be negative.");
         if (promoApplied) return 0;
         var points = decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep))
             * (tier == CustomerTier.VIP ? rules.VipMultiplier : 1);
