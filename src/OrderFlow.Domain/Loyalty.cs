@@ -16,8 +16,10 @@ public static class Loyalty
         if (rules.PointsStep <= 0m) throw new ArgumentOutOfRangeException(nameof(rules), "PointsStep must be positive.");
         if (rules.VipMultiplier < 1 || rules.MaxPoints < 0) throw new ArgumentOutOfRangeException(nameof(rules));
         if (promoApplied) return 0;
-        var points = decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep))
+        decimal points = decimal.Floor(quote.Net / rules.PointsStep)
             * (tier == CustomerTier.VIP ? rules.VipMultiplier : 1);
-        return Math.Min(points, rules.MaxPoints);
+        // Saturate before narrowing to Int32: a valid large quote may exceed Int32
+        // even though the public loyalty result is bounded by MaxPoints.
+        return points >= rules.MaxPoints ? rules.MaxPoints : decimal.ToInt32(points);
     }
 }
