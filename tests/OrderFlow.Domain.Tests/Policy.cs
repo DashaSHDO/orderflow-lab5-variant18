@@ -2,13 +2,20 @@ using OrderFlow.Domain;
 
 namespace OrderFlow.Domain.Tests;
 
-/// <summary>The policy parameters of a variant, as in the Laboratory Work 4 handout; release 1.4 ships it with the reviewed quote tests. ORDERFLOW_VARIANT selects the variant (default 1).</summary>
+/// <summary>The policy parameters of this variant 18 repository. ORDERFLOW_VARIANT may select another variant explicitly.</summary>
 public static class Policy
 {
     public static int Number =>
-        int.TryParse(Environment.GetEnvironmentVariable("ORDERFLOW_VARIANT"), out var n) && n is >= 1 and <= 30 ? n : 1;
+        int.TryParse(Environment.GetEnvironmentVariable("ORDERFLOW_VARIANT"), out var n) && n is >= 1 and <= 30 ? n : 18;
 
     public static QuoteRules Rules => RulesFor(Number);
+
+    /// <summary>Variant 18 loyalty policy: one point per 25 currency units, VIP ×3, maximum 1000.</summary>
+    public static LoyaltyRules Loyalty => LoyaltyFor(Number);
+
+    public static LoyaltyRules LoyaltyFor(int n) => n == 18
+        ? new LoyaltyRules { PointsStep = 25m, VipMultiplier = 3, MaxPoints = 1000 }
+        : new LoyaltyRules();
 
     public static QuoteRules RulesFor(int n) => new()
     {

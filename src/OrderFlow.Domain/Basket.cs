@@ -19,7 +19,11 @@ public sealed class Basket
     /// <summary>The sum of unit price × quantity over the lines.</summary>
     public decimal Subtotal => _lines.Sum(l => l.UnitPrice * l.Quantity);
 
-    /// <summary>Adds a quantity of a product. A product already in the basket gets the quantity added to its line.</summary>
+    /// <summary>Adds one product line or increases its existing quantity.</summary>
+    /// <param name="product">A non-null product with a non-negative price.</param>
+    /// <param name="quantity">A quantity from 1 through 100; the merged line must also remain at most 100.</param>
+    /// <exception cref="ArgumentNullException">The product is null.</exception>
+    /// <exception cref="DomainException">The price or quantity violates the basket contract.</exception>
     public void Add(Product product, int quantity)
     {
         ArgumentNullException.ThrowIfNull(product);
@@ -39,7 +43,10 @@ public sealed class Basket
         AssertInvariants();
     }
 
-    /// <summary>Sets the quantity on a product's line.</summary>
+    /// <summary>Sets the quantity of an existing product line.</summary>
+    /// <param name="productId">The identifier of a product already in the basket.</param>
+    /// <param name="quantity">A quantity from 1 through 100; zero is rejected rather than interpreted as removal.</param>
+    /// <exception cref="DomainException">The product is missing or the quantity is outside 1–100.</exception>
     public void ChangeQuantity(int productId, int quantity)
     {
         var line = _lines.FirstOrDefault(l => l.ProductId == productId)
@@ -49,7 +56,8 @@ public sealed class Basket
         AssertInvariants();
     }
 
-    /// <summary>Takes a product's line out of the basket.</summary>
+    /// <summary>Removes a product line. Removing an absent product is a harmless no-op.</summary>
+    /// <param name="productId">The identifier to remove.</param>
     public void Remove(int productId)
     {
         _lines.RemoveAll(l => l.ProductId == productId);

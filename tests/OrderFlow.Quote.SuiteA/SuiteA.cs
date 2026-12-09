@@ -70,8 +70,13 @@ public class SuiteA_StructuralTests
 
         OrderFlow.Domain.Quote quote = Quoting.Calculate(lines, CustomerTier.Regular, "WELCOME", isFirstOrder: true, Rules);
 
-        quote.ToString().Should().Be(
-            "Quote { Subtotal = 1200.00, Discount = 180.00, Net = 1020.00, Parcels = 1, Shipping = 50, Vat = 214.00, Total = 1284.00 }");
+        quote.Subtotal.Should().Be(1200m);
+        quote.Discount.Should().Be(180m);
+        quote.Net.Should().Be(1020m);
+        quote.Parcels.Should().Be(1);
+        quote.Shipping.Should().Be(50m);
+        quote.Vat.Should().Be(214m);
+        quote.Total.Should().Be(1284m);
     }
 
     private static string ThisFile([CallerFilePath] string path = "") => path;

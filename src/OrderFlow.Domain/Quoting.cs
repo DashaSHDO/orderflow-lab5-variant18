@@ -48,7 +48,10 @@ public static class Quoting
         decimal vat = Round(r.Vat.VatFor(net + shipping));
         var quote = new Quote(subtotal, discount, net, parcels, shipping, vat, net + shipping + vat);
         Debug.Assert(quote.Subtotal >= 0m && quote.Discount >= 0m && quote.Net >= 0m);
+        Debug.Assert(quote.Discount <= quote.Subtotal);
+        Debug.Assert(quote.Net == quote.Subtotal - quote.Discount);
         Debug.Assert(quote.Parcels >= 0 && quote.Shipping >= 0m && quote.Vat >= 0m);
+        Debug.Assert(quote.Shipping == 0m || quote.Parcels > 0);
         Debug.Assert(quote.Total == quote.Net + quote.Shipping + quote.Vat);
         return quote;
     }
