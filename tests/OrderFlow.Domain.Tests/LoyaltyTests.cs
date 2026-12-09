@@ -14,4 +14,10 @@ public class LoyaltyTests
         int points = Loyalty.PointsFor(quote, CustomerTier.Regular, false, new LoyaltyRules());
         points.Should().Be(1);
     }
+
+    [Fact]
+    public void Promo_benefit_disables_points_for_that_quote()
+    {
+        Loyalty.PointsFor(QuoteFor(100m), CustomerTier.Regular, true, new LoyaltyRules()).Should().Be(0);
+    }
 }
