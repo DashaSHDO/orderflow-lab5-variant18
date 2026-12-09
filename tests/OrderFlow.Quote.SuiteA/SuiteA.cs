@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using OrderFlow.Domain;
 
@@ -11,10 +10,6 @@ public class SuiteA_StructuralTests
 {
     private static readonly QuoteRules Rules = new();
 
-    private static MethodInfo Private(string name) =>
-        typeof(Quoting).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static)
-        ?? throw new MissingMethodException(nameof(Quoting), name);
-
     [Fact]
     public void A_trimmed_case_insensitive_code_applies_the_public_promo_rule()
     {
@@ -25,11 +20,12 @@ public class SuiteA_StructuralTests
     }
 
     [Fact]
-    public void The_private_bonus_helper_gives_a_VIP_5_points()
+    public void A_VIP_quote_includes_the_public_five_percent_bonus()
     {
-        decimal bonus = (decimal)Private("BonusFor").Invoke(null, [CustomerTier.VIP, Rules])!;
+        var lines = new List<OrderLine> { new() { ProductName = "Desk", UnitPrice = 1200m, Quantity = 1 } };
+        var quote = Quoting.Calculate(lines, CustomerTier.VIP, null, isFirstOrder: false, Rules);
 
-        bonus.Should().Be(0.05m);
+        quote.Discount.Should().Be(180m, "the public volume discount includes the VIP bonus");
     }
 
     [Fact]
