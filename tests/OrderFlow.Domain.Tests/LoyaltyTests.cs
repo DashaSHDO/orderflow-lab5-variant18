@@ -33,4 +33,12 @@ public class LoyaltyTests
         Loyalty.PointsFor(QuoteFor(5000m), CustomerTier.VIP, false, new LoyaltyRules { MaxPoints = 500 })
             .Should().Be(500);
     }
+
+    [Fact]
+    public void Negative_net_is_rejected_as_caller_error()
+    {
+        var negative = QuoteFor(-1m);
+        var act = () => Loyalty.PointsFor(negative, CustomerTier.Regular, false, new LoyaltyRules());
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
 }
