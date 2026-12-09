@@ -36,13 +36,12 @@ public class SuiteA_StructuralTests
         rounded.Should().Be(100.01m);
     }
 
-    [Fact]
-    public void Parcels_are_computed_with_the_add_parcel_size_minus_one_formula()
-    {
-        string source = File.ReadAllText(Path.Combine(Path.GetDirectoryName(ThisFile())!, "..", "..", "src", "OrderFlow.Domain", "Quoting.cs"));
-
-        source.Should().Contain("return (totalQuantity + r.ParcelSize - 1) / r.ParcelSize;");
-    }
+    [Theory]
+    [InlineData(19, 1)]
+    [InlineData(20, 1)]
+    [InlineData(21, 2)]
+    public void Parcel_count_changes_at_the_public_capacity_boundary(int quantity, int expected) =>
+        Quoting.Parcels(quantity, Rules).Should().Be(expected);
 
     [Fact]
     public void The_message_for_a_quantity_out_of_range_is_exactly_as_written()
