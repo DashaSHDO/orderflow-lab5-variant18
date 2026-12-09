@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using OrderFlow.Domain;
 
 namespace OrderFlow.Quote.SuiteA;
@@ -75,5 +74,4 @@ public class SuiteA_StructuralTests
         quote.Total.Should().Be(1284m);
     }
 
-    private static string ThisFile([CallerFilePath] string path = "") => path;
 }

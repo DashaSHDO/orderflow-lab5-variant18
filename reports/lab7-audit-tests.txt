@@ -1,0 +1,31 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OrderFlow.Domain -> D:\Тест\лаб5\OrderFlow\src\OrderFlow.Domain\bin\Release\net10.0\OrderFlow.Domain.dll
+  OrderFlow.Quote.SuiteA -> D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteA\bin\Release\net10.0\OrderFlow.Quote.SuiteA.dll
+  OrderFlow.Quote.SuiteB -> D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteB\bin\Release\net10.0\OrderFlow.Quote.SuiteB.dll
+Test run for D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteA\bin\Release\net10.0\OrderFlow.Quote.SuiteA.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteB\bin\Release\net10.0\OrderFlow.Quote.SuiteB.dll (.NETCoreApp,Version=v10.0)
+  OrderFlow.Application -> D:\Тест\лаб5\OrderFlow\src\OrderFlow.Application\bin\Release\net10.0\OrderFlow.Application.dll
+  OrderFlow.Domain.Tests -> D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Domain.Tests\bin\Release\net10.0\OrderFlow.Domain.Tests.dll
+Test run for D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Domain.Tests\bin\Release\net10.0\OrderFlow.Domain.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+  OrderFlow.Infrastructure -> D:\Тест\лаб5\OrderFlow\src\OrderFlow.Infrastructure\bin\Release\net10.0\OrderFlow.Infrastructure.dll
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 103 ms - OrderFlow.Quote.SuiteA.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 152 ms - OrderFlow.Quote.SuiteB.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:   162, Skipped:     0, Total:   162, Duration: 76 ms - OrderFlow.Domain.Tests.dll (net10.0)
+  OrderFlow.Api -> D:\Тест\лаб5\OrderFlow\src\OrderFlow.Api\bin\Release\net10.0\OrderFlow.Api.dll
+  OrderFlow.Quote.SuiteC -> D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteC\bin\Release\net10.0\OrderFlow.Quote.SuiteC.dll
+  OrderFlow.Smoke -> D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Smoke\bin\Release\net10.0\OrderFlow.Smoke.dll
+Test run for D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Quote.SuiteC\bin\Release\net10.0\OrderFlow.Quote.SuiteC.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Тест\лаб5\OrderFlow\tests\OrderFlow.Smoke\bin\Release\net10.0\OrderFlow.Smoke.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 2 s - OrderFlow.Quote.SuiteC.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 2 s - OrderFlow.Smoke.dll (net10.0)
