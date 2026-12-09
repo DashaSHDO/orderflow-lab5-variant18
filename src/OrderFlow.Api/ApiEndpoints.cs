@@ -14,11 +14,12 @@ public record CreateOrderRequest(int? CustomerId, string? PromoCode, List<LineRe
 public record AddressRequest(string Address, string City, string Country);
 public record QuoteRequest(int? CustomerId, string? PromoCode, List<LineRequest>? Lines);
 public record QuoteDto(List<LineDto> Lines, int Items, decimal Subtotal, decimal Discount, decimal Net, int Parcels,
-    decimal Shipping, decimal Vat, decimal Total)
+    decimal Shipping, decimal Vat, decimal Total, int LoyaltyPoints)
 {
-    public static QuoteDto From(Basket basket, Quote q) => new(
+    public static QuoteDto From(Basket basket, Quote q, CustomerTier tier, bool promoApplied) => new(
         basket.Lines.Select(l => new LineDto(l.ProductId, l.ProductName, l.UnitPrice, l.Quantity, (double)l.LineTotal)).ToList(),
-        basket.ItemCount, q.Subtotal, q.Discount, q.Net, q.Parcels, q.Shipping, q.Vat, q.Total);
+        basket.ItemCount, q.Subtotal, q.Discount, q.Net, q.Parcels, q.Shipping, q.Vat, q.Total,
+        Loyalty.PointsFor(q, tier, promoApplied, new LoyaltyRules()));
 }
 
 public record ProductDto(int Id, string Sku, string Name, decimal Price, int Stock)
@@ -190,7 +191,8 @@ public static class ApiEndpoints
             }
             bool isFirstOrder = await store.CountPlacedOrdersAsync(customerId, 0, clock.UtcNow) == 0;
             var quote = basket.QuoteFor(customer.Tier, req.PromoCode, isFirstOrder, new QuoteRules());
-            return Results.Ok(QuoteDto.From(basket, quote));
+            var promoApplied = Quoting.PromoApplies(req.PromoCode, quote.Subtotal, isFirstOrder, customer.Tier, new QuoteRules());
+            return Results.Ok(QuoteDto.From(basket, quote, customer.Tier, promoApplied));
         }).RequireAuthorization().WithSummary("Quote an intended order under the quote policy (release 1.4)").AddEndpointFilter<DomainErrorFilter>();
 
         // Release 1.1 — diagnostics

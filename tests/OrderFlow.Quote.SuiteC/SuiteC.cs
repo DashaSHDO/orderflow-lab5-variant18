@@ -61,6 +61,7 @@ public class SuiteC_EndToEndTests : IClassFixture<OrderFlowFactory>
 
         quote.GetProperty("subtotal").GetDecimal().Should().Be(1200.00m);
         quote.GetProperty("discount").GetDecimal().Should().Be(120.00m, "10 % for the band; the code needs a first order or a VIP");
+        quote.GetProperty("loyaltyPoints").GetInt32().Should().Be(108);
         quote.GetProperty("shipping").GetDecimal().Should().Be(50.00m);
         quote.GetProperty("total").GetDecimal().Should().Be(1356.00m);
     }
@@ -73,6 +74,7 @@ public class SuiteC_EndToEndTests : IClassFixture<OrderFlowFactory>
         JsonElement quote = await QuoteAsync(client, "welcome", Example1Lines);
 
         quote.GetProperty("discount").GetDecimal().Should().Be(240.00m, "15 % for the VIP band rate and 5 % for the code");
+        quote.GetProperty("loyaltyPoints").GetInt32().Should().Be(0);
         quote.GetProperty("total").GetDecimal().Should().Be(1212.00m);
     }
 

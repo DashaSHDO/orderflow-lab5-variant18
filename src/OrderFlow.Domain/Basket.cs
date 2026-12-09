@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace OrderFlow.Domain;
 
 /// <summary>
@@ -34,6 +36,7 @@ public sealed class Basket
             ValidateQuantity(checked(line.Quantity + quantity), line.ProductName);
             line.Quantity += quantity;
         }
+        AssertInvariants();
     }
 
     /// <summary>Sets the quantity on a product's line.</summary>
@@ -43,12 +46,14 @@ public sealed class Basket
             ?? throw new DomainException($"Product {productId} is not in the basket.");
         ValidateQuantity(quantity, line.ProductName);
         line.Quantity = quantity;
+        AssertInvariants();
     }
 
     /// <summary>Takes a product's line out of the basket.</summary>
     public void Remove(int productId)
     {
         _lines.RemoveAll(l => l.ProductId == productId);
+        AssertInvariants();
     }
 
     /// <summary>The quote of the basket under the given policy, for a customer of the given tier.</summary>
@@ -65,4 +70,13 @@ public sealed class Basket
         ProductId = line.ProductId, Product = line.Product, ProductName = line.ProductName,
         UnitPrice = line.UnitPrice, Quantity = line.Quantity
     };
+
+    [Conditional("DEBUG")]
+    private void AssertInvariants()
+    {
+        Debug.Assert(_lines.All(l => l.Quantity is >= 1 and <= 100 && l.UnitPrice >= 0m));
+        Debug.Assert(_lines.Select(l => l.ProductId).Distinct().Count() == _lines.Count);
+        Debug.Assert(ItemCount == _lines.Sum(l => l.Quantity));
+        Debug.Assert(Subtotal == _lines.Sum(l => l.UnitPrice * l.Quantity));
+    }
 }

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace OrderFlow.Domain;
 
 /// <summary>Parameters of the commercial policy applied to quotes (release 1.3; the VAT scheme since 1.4). The rules are in kit/QUOTE_POLICY.md.</summary>
@@ -44,7 +46,11 @@ public static class Quoting
         int parcels = Parcels(lines.Sum(l => l.Quantity), r);
         decimal shipping = ShippingFor(net, parcels, r);
         decimal vat = Round(r.Vat.VatFor(net + shipping));
-        return new Quote(subtotal, discount, net, parcels, shipping, vat, net + shipping + vat);
+        var quote = new Quote(subtotal, discount, net, parcels, shipping, vat, net + shipping + vat);
+        Debug.Assert(quote.Subtotal >= 0m && quote.Discount >= 0m && quote.Net >= 0m);
+        Debug.Assert(quote.Parcels >= 0 && quote.Shipping >= 0m && quote.Vat >= 0m);
+        Debug.Assert(quote.Total == quote.Net + quote.Shipping + quote.Vat);
+        return quote;
     }
 
     /// <summary>The volume discount rate for a subtotal: the band rate, plus the VIP bonus when a band rate applies.</summary>

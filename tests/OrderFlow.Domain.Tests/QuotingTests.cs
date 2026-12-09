@@ -19,6 +19,16 @@ public class QuotingTests
             .Should().Be(expected);
 
     [Theory]
+    [InlineData("OTHER", 200, true, CustomerTier.Regular, false)]
+    [InlineData("WELCOME", 200, true, CustomerTier.Regular, true)]
+    [InlineData("WELCOME", 199.99, true, CustomerTier.Regular, false)]
+    [InlineData("WELCOME", 200, false, CustomerTier.Regular, false)]
+    [InlineData("WELCOME", 200, false, CustomerTier.VIP, true)]
+    public void Promo_conditions_have_independent_MC_DC_pairs(string code, decimal subtotal, bool firstOrder,
+        CustomerTier tier, bool expected)
+        => Quoting.PromoApplies(code, subtotal, firstOrder, tier, _rules).Should().Be(expected);
+
+    [Theory]
     [InlineData(29, 1)] [InlineData(30, 1)] [InlineData(31, 2)] [InlineData(60, 2)] [InlineData(61, 3)]
     public void Every_started_parcel_counts(int quantity, int expected)
         => Quoting.Parcels(quantity, _rules).Should().Be(expected);
