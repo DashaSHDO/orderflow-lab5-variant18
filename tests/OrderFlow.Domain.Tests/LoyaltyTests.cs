@@ -56,4 +56,16 @@ public class LoyaltyTests
         var invalidCap = () => Loyalty.PointsFor(QuoteFor(25m), CustomerTier.Regular, false, new LoyaltyRules { MaxPoints = -1 });
         invalidCap.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Fact]
+    public void Variant_18_uses_step_25_multiplier_3_and_cap_1000()
+    {
+        var variant18 = new LoyaltyRules { PointsStep = 25m, VipMultiplier = 3, MaxPoints = 1000 };
+        Loyalty.PointsFor(QuoteFor(49.99m), CustomerTier.Regular, false, variant18).Should().Be(1);
+        Loyalty.PointsFor(QuoteFor(1000m), CustomerTier.VIP, false, variant18).Should().Be(120);
+        Loyalty.PointsFor(QuoteFor(1000m), CustomerTier.VIP, true, variant18).Should().Be(0);
+        Loyalty.PointsFor(QuoteFor(0m), CustomerTier.Regular, false, variant18).Should().Be(0);
+        var cappedVariant18 = new LoyaltyRules { PointsStep = 25m, VipMultiplier = 3, MaxPoints = 100 };
+        Loyalty.PointsFor(QuoteFor(1000m), CustomerTier.VIP, false, cappedVariant18).Should().Be(100);
+    }
 }
