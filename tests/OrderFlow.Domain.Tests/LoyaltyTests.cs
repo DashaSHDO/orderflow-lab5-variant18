@@ -26,4 +26,11 @@ public class LoyaltyTests
     {
         Loyalty.PointsFor(QuoteFor(100m), CustomerTier.VIP, false, new LoyaltyRules()).Should().Be(20);
     }
+
+    [Fact]
+    public void Maximum_points_are_capped_after_multiplier()
+    {
+        Loyalty.PointsFor(QuoteFor(5000m), CustomerTier.VIP, false, new LoyaltyRules { MaxPoints = 500 })
+            .Should().Be(500);
+    }
 }
