@@ -10,5 +10,6 @@ public sealed class LoyaltyRules
 public static class Loyalty
 {
     public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules) =>
-        promoApplied ? 0 : decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep));
+        promoApplied ? 0 : decimal.ToInt32(decimal.Floor(quote.Net / rules.PointsStep))
+            * (tier == CustomerTier.VIP ? rules.VipMultiplier : 1);
 }
