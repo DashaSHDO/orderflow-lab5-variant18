@@ -41,4 +41,12 @@ public class LoyaltyTests
         var act = () => Loyalty.PointsFor(negative, CustomerTier.Regular, false, new LoyaltyRules());
         act.Should().Throw<ArgumentOutOfRangeException>();
     }
+
+    [Theory]
+    [InlineData(0)] [InlineData(-1)]
+    public void Points_step_must_be_positive(decimal step)
+    {
+        var act = () => Loyalty.PointsFor(QuoteFor(25m), CustomerTier.Regular, false, new LoyaltyRules { PointsStep = step });
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
 }
